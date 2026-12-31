@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вход · Taskup</title><meta name="theme-color" content="#fffbe6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/login.css"></head>
+<body>
+<a class="home" href="/">← На главную</a>
+<main class="phone" id="phone">
+ <section class="screen welcome" id="welcome">
+  <span class="c1"></span><span class="c2"></span><span class="c3"></span>
+  <div class="text"><a class="logo" href="/">Taskup</a><h1>Команда решает.<br><em>Дедлайны сдаются.</em></h1><p>Прощай, прокрастинация.<br>Добро пожаловать в Taskup.</p>
+   <ul class="perks"><li>Доски и неделя с перетаскиванием</li><li>Уведомления в Telegram</li><li>ИИ-помощник под рукой</li></ul>
+   <button class="primary" data-mode="up">Регистрация</button><button class="outline" data-mode="in">Войти</button></div>
+  <div class="peek"><img src="/static/tapi.svg" alt="Маскот Тапи"></div>
+ </section>
+ <section class="screen auth" id="auth" hidden>
+  <button class="back" id="back" aria-label="Назад">←</button>
+  <div class="tabs"><button data-tab="in">Вход</button><button data-tab="up">Регистрация</button></div>
+  <img class="face" src="/static/tapi.svg" alt="">
+  <h2 id="authTitle">Готовы к делу?</h2>
+  <p class="sub" id="authSub"></p>
+  <a class="provider ya" href="/login/start?provider=yandex"><b>Я</b> Яндекс ID</a>
+  <a class="provider gh" href="/login/start?provider=github">
+   <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.7 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0"/></svg> GitHub</a>
+  <button class="code-btn" id="byCode">Войти по коду с другого устройства</button>
+  <div id="codeBox" hidden><p>Подтвердите на другом устройстве:</p><div class="code" id="code"></div>
+   <p><a id="link" target="_blank" rel="noopener">Открыть страницу подтверждения</a></p><p id="status">Ожидаем подтверждение…</p></div>
+  <p class="switch"><span id="switchText"></span> <button id="switch"></button></p>
+ </section>
+</main>
+<script src="/static/login.js"></script></body></html>

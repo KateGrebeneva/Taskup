@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="app"><div class="frame">
+<nav class="rail" aria-label="Меню">
+ <a class="mark" href="/" title="Taskup"><img src="/static/tapi.svg" alt="Taskup"></a>
+ <button class="icon on" id="viewBoard" title="Доска" aria-label="Доска"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4h6v10h-6z"/></svg></button>
+ <button class="icon" id="viewWeek" title="Календарь" aria-label="Календарь"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></button>
+ <button class="icon" id="members" title="Участники" aria-label="Участники"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21a7 7 0 0 1 14 0M17 11a3 3 0 0 0 0-6M22 20a5 5 0 0 0-4-5"/></svg></button>
+ <a class="icon tg" id="botLink" href="#" title="Telegram-бот" aria-label="Открыть Telegram-бота"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l5 2 2 6 3-4 5 4zM8 13l10-7"/></svg></a>
+ <button class="icon" id="aiRail" title="ИИ-помощник" aria-label="ИИ-помощник"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 17v4M17 19h4"/></svg></button>
+ <div class="grow"></div>
+ <form method="post" action="/logout"><button class="icon" title="Выйти" aria-label="Выйти"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></button></form>
+ <form method="post" action="/logout/all"><button class="icon" title="Выйти на всех устройствах" aria-label="Выйти на всех устройствах"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg></button></form>
+</nav>
+<main class="content">
+ <div class="top"><h1 class="brand">Taskup</h1>
+  <div class="tabs"><button id="tabBoard" class="on">Доска</button><button id="tabWeek">Неделя</button></div>
+  <div class="theme"><button id="dark">Тёмная</button><button id="light">Светлая</button></div>
+  <button class="avatar" id="profile" title="Профиль"></button></div>
+ <div class="head"><div><h2 id="title">Мои проекты</h2><p>Задачи команды на одном экране</p></div>
+  <div class="stat"><small>Задач в проекте</small><b id="total">0</b></div>
+  <div class="stat"><small>Просрочено</small><b id="overdue">0</b></div>
+  <button class="primary" id="addTask" hidden>+ Новая задача</button></div>
+ <div class="body">
+  <div class="side">
+   <section class="panel cal"><h3><span id="monthName"></span><span><button class="mini" id="prevMonth" aria-label="Предыдущий месяц">‹</button> <button class="mini" id="nextMonth" aria-label="Следующий месяц">›</button></span></h3><div class="month" id="month"></div></section>
+   <section class="panel white"><h3>Проекты <button class="mini primary" id="newProject" aria-label="Новый проект">+</button></h3><div class="list" id="projects"></div></section>
+   <section class="panel white"><h3>Ближайшие сроки</h3><div class="list" id="checklist"></div></section>
+  </div>
+  <section class="stage">
+   <div class="bar"><strong id="period"></strong><input id="search" placeholder="Поиск задач" aria-label="Поиск задач">
+    <button id="today" hidden>Сегодня</button><button class="mini" id="prevWeek" aria-label="Предыдущая неделя" hidden>‹</button><button class="mini" id="nextWeek" aria-label="Следующая неделя" hidden>›</button>
+    <button id="addColumn" hidden>+ Колонка</button><button id="delProject" hidden>Удалить проект</button></div>
+   <div class="board" id="board"></div>
+  </section>
+ </div>
+</main></div></div>
+<button class="ai-fab" id="aiFab" aria-label="Открыть ИИ-помощника"><img src="/static/tapi.svg" alt=""><span>Помощник</span></button>
+<aside class="ai" id="ai" aria-label="ИИ-помощник">
+ <header><img src="/static/tapi.svg" alt=""><div><b>Тапи</b><small>ИИ-помощник · YandexGPT</small></div><button id="aiClose" aria-label="Закрыть">✕</button></header>
+ <div class="ai-log" id="aiLog" aria-live="polite"><p class="ai-answer">Привет! Помогу разбить проект на этапы и сформулировать задачи.</p></div>
+ <div class="chips" id="chips"><button>Разбей курсовую на этапы</button><button>Как расставить приоритеты?</button><button>Сформулируй задачу понятно</button></div>
+ <form class="ai-form" id="aiForm"><input id="aiInput" maxlength="4000" placeholder="Спросите помощника…" autocomplete="off"><button class="lime-btn" type="submit" aria-label="Отправить">↑</button></form>
+</aside>
+<dialog id="dialog"></dialog><script src="/static/app.js"></script></body></html>

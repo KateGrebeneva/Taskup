@@ -1,0 +1,14 @@
+# образ сервиса core для Vercel (Container Runtime слушает порт 80)
+FROM golang:1.24-alpine AS build
+WORKDIR /src
+COPY go.mod ./
+COPY internal ./internal
+COPY cmd ./cmd
+COPY migrations ./migrations
+RUN CGO_ENABLED=0 go build -o /app ./cmd/core
+
+FROM alpine:3.21
+RUN apk add --no-cache ca-certificates
+COPY --from=build /app /app
+ENV LISTEN=:80
+ENTRYPOINT ["/app"]

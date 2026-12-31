@@ -1,0 +1,150 @@
+openapi: 3.0.3
+info:
+  title: Taskup API
+  version: 1.0.0
+  description: API проектов, колонок, задач, участников и файлов Taskup.
+servers:
+  - url: /api/v1
+security:
+  - cookieAuth: []
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: session_id
+  schemas:
+    Project:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        members: {type: object, additionalProperties: {type: string, enum: [owner, editor, viewer]}}
+        columns: {type: array, items: {$ref: '#/components/schemas/Column'}}
+        cards: {type: array, items: {$ref: '#/components/schemas/Card'}}
+    Column:
+      type: object
+      properties:
+        id: {type: string}
+        title: {type: string}
+    Card:
+      type: object
+      properties:
+        id: {type: string}
+        column_id: {type: string}
+        title: {type: string}
+        description: {type: string}
+        assignees: {type: array, items: {type: string}}
+        due: {type: string, format: date, nullable: true}
+        labels: {type: array, items: {type: string}}
+        comments: {type: array, items: {type: object}}
+        files: {type: array, items: {type: object}}
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+paths:
+  /projects:
+    get:
+      summary: Список проектов текущего пользователя
+      responses:
+        '200': {description: Список проектов}
+        '401': {description: Требуется вход}
+    post:
+      summary: Создать проект
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [name], properties: {name: {type: string, maxLength: 600}}}
+      responses:
+        '200': {description: Созданный проект, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+  /projects/{projectId}:
+    parameters:
+      - {name: projectId, in: path, required: true, schema: {type: string}}
+    get:
+      summary: Получить проект с доской
+      responses:
+        '200': {description: Проект, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+    patch:
+      summary: Переименовать проект (owner)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [name], properties: {name: {type: string}}}}}
+      responses: {'200': {description: Обновлённый проект}}
+    delete:
+      summary: Удалить проект (owner)
+      responses: {'200': {description: Удалено}}
+  /projects/{projectId}/members:
+    post:
+      summary: Добавить или изменить участника (owner)
+      parameters: [{name: projectId, in: path, required: true, schema: {type: string}}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [user_id, role], properties: {user_id: {type: string}, role: {type: string, enum: [owner, editor, viewer]}}}}}
+      responses: {'200': {description: Участник сохранён}}
+  /projects/{projectId}/members/{userId}:
+    delete:
+      summary: Удалить участника (owner)
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: string}}
+        - {name: userId, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Участник удалён}}
+  /projects/{projectId}/columns:
+    post:
+      summary: Добавить колонку
+      parameters: [{name: projectId, in: path, required: true, schema: {type: string}}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [title], properties: {title: {type: string}}}}}
+      responses: {'200': {description: Проект с новой колонкой}}
+  /projects/{projectId}/columns/{columnId}:
+    patch:
+      summary: Переименовать колонку
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: string}}
+        - {name: columnId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [title], properties: {title: {type: string}}}}}
+      responses: {'200': {description: Проект обновлён}}
+    delete:
+      summary: Удалить колонку и её задачи
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: string}}
+        - {name: columnId, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Колонка удалена}}
+  /projects/{projectId}/cards:
+    post:
+      summary: Создать задачу
+      parameters: [{name: projectId, in: path, required: true, schema: {type: string}}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [title, column_id], properties: {title: {type: string}, column_id: {type: string}, description: {type: string}, due: {type: string, format: date}, assignees: {type: array, items: {type: string}}}}}}
+      responses: {'200': {description: Проект с новой задачей}}
+  /projects/{projectId}/cards/{cardId}:
+    patch:
+      summary: Изменить задачу или её статус/колонку
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: string}}
+        - {name: cardId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, properties: {title: {type: string}, description: {type: string}, column_id: {type: string}, due: {type: string, format: date}, assignees: {type: array, items: {type: string}}, position: {type: integer}}}}}
+      responses: {'200': {description: Проект с обновлённой задачей}}
+    delete:
+      summary: Удалить задачу
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: string}}
+        - {name: cardId, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Задача удалена}}
+  /projects/{projectId}/cards/{cardId}/comments:
+    post:
+      summary: Добавить комментарий
+      parameters:
+        - {name: projectId, in: path, required: true, schema: {type: string}}
+        - {name: cardId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [text], properties: {text: {type: string, maxLength: 4000}}}}}
+      responses: {'200': {description: Комментарий добавлен}}

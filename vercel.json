@@ -1,0 +1,124 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "fra1"
+  ],
+  "services": {
+    "web": {
+      "runtime": "container",
+      "root": ".",
+      "entrypoint": "Dockerfile.web",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "auth",
+          "format": "url",
+          "env": "AUTH_URL"
+        },
+        {
+          "type": "service",
+          "service": "core",
+          "format": "url",
+          "env": "CORE_URL"
+        }
+      ]
+    },
+    "auth": {
+      "runtime": "container",
+      "root": ".",
+      "entrypoint": "Dockerfile.auth"
+    },
+    "core": {
+      "runtime": "container",
+      "root": ".",
+      "entrypoint": "Dockerfile.core",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "auth",
+          "format": "url",
+          "env": "AUTH_URL"
+        }
+      ]
+    },
+    "mcp": {
+      "runtime": "container",
+      "root": ".",
+      "entrypoint": "Dockerfile.mcp",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "auth",
+          "format": "url",
+          "env": "AUTH_URL"
+        },
+        {
+          "type": "service",
+          "service": "core",
+          "format": "url",
+          "env": "CORE_URL"
+        }
+      ]
+    }
+  },
+  "daemons": {
+    "bot": {
+      "root": "telegram",
+      "entrypoint": "Dockerfile.vercel-bot",
+      "instances": {
+        "fra1": 1
+      },
+      "resources": {
+        "requests": {
+          "memory": "1Gi"
+        }
+      },
+      "bindings": [
+        {
+          "type": "service",
+          "service": "auth",
+          "format": "url",
+          "env": "AUTH_URL"
+        },
+        {
+          "type": "service",
+          "service": "core",
+          "format": "url",
+          "env": "CORE_URL"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/oauth2/(.*)",
+      "destination": {
+        "service": "auth"
+      }
+    },
+    {
+      "source": "/.well-known/oauth-authorization-server",
+      "destination": {
+        "service": "auth"
+      }
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource(.*)",
+      "destination": {
+        "service": "mcp"
+      }
+    },
+    {
+      "source": "/mcp",
+      "destination": {
+        "service": "mcp"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}

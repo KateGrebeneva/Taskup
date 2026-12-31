@@ -1,0 +1,29 @@
+/* Общая палитра Taskup: лайм, крем, тёмно-синий, васильковый */
+:root{--lime:#b2ea06;--lime-d:#8fbd03;--cream:#fffbe6;--navy:#081038;--peri:#8a9dff;--paper:#fff;--ink:#081038;--mut:#68708f;--line:#08103814;--bg:var(--cream);--soft:#f4f1dd;--shadow:0 18px 50px #08103814;--font:Manrope,Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--peri);outline-offset:2px}
+.btn,button{border:0;border-radius:14px;padding:11px 18px;background:var(--soft);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover,button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px #08103822}
+.primary{background:var(--navy);color:#fff}
+.lime-btn{background:var(--lime);color:var(--navy)}
+
+/* бегущая строка для длинных названий */
+.marq{display:block!important;min-width:0;overflow:hidden;white-space:nowrap}
+.marq>span{display:inline-block}
+.marq.run>span{animation:marq var(--time) ease-in-out infinite alternate}
+@keyframes marq{0%,15%{transform:none}85%,100%{transform:translateX(var(--shift))}}
+@media(prefers-reduced-motion:reduce){.marq{white-space:normal}}
+
+/* маскот Тапи */
+.tapi{width:100%;height:auto;display:block}
+.tapi .eye{animation:blink 4.6s infinite;transform-origin:center;transform-box:fill-box}
+.tapi .flag{animation:wave 2.8s ease-in-out infinite;transform-origin:bottom left;transform-box:fill-box}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(9deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

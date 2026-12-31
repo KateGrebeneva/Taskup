@@ -1,0 +1,83 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskup: задачи команды в одном ритме</title>
+<meta name="description" content="Канбан-доски с сайтом, Telegram-ботом и ИИ-помощником">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/theme.css"><link rel="stylesheet" href="/static/landing.css"></head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav"><a class="logo" href="/">Taskup<i></i></a>
+ <nav><a href="#try">Демо</a><a href="#features">Возможности</a><a href="#how">Как начать</a><a href="#bot">Telegram</a></nav>
+ <a class="btn primary" href="/login">Войти</a></header>
+
+<main>
+<section class="hero">
+ <img class="deco h1s" src="/static/d-star.svg" alt=""><img class="deco h2s" src="/static/d-squiggle.svg" alt=""><img class="deco h3s" src="/static/d-ring.svg" alt=""><img class="deco h4s" src="/static/d-star-lime.svg" alt=""><img class="deco h5s" src="/static/d-arrow.svg" alt="">
+ <div class="copy">
+  <h1>Команда решает.<br><span class="mark">Дедлайны сдаются.</span></h1>
+  <p>Доски, сроки, роли и обсуждения в одном месте. На сайте, в Telegram и с ИИ-помощником.</p>
+  <div class="cta"><a class="btn primary big" href="/login">Начать решать</a><a class="btn big" href="#features">Что внутри</a></div>
+ </div>
+ <div class="stage" aria-hidden="true" id="scene">
+  <span class="toast x1">✅ Борис закрыл задачу</span><span class="toast x2">💬 Новый комментарий</span>
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+  <div class="demo">
+   <div class="task t1"><b></b><span>Придумать дизайн<small>сегодня</small></span></div>
+   <div class="task t2"><b></b><span>Собрать API<small>пятница</small></span></div>
+   <div class="task t3"><b></b><span>Показать команде<small>понедельник</small></span></div>
+  </div>
+  <img class="hero-tapi" src="/static/tapi.svg" alt="">
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>Канбан ✦ Роли ✦ Вложения ✦ Комментарии ✦ Telegram ✦ ИИ-помощник ✦ MCP ✦&nbsp;</span><span>Канбан ✦ Роли ✦ Вложения ✦ Комментарии ✦ Telegram ✦ ИИ-помощник ✦ MCP ✦&nbsp;</span></div></div>
+
+<section class="try" id="try">
+ <img class="deco t1s" src="/static/d-squiggle.svg" alt=""><img class="deco t2s" src="/static/d-star-lime.svg" alt=""><img class="deco t3s" src="/static/d-arrow.svg" alt=""><img class="deco t4s" src="/static/d-ring.svg" alt="">
+ <h2 data-reveal>Попробуйте прямо здесь</h2>
+ <p class="lead" data-reveal>Отметьте задачу, и она переедет в «Готово».</p>
+ <div class="window" data-reveal>
+  <div class="bar"><i></i><i></i><i></i><span>Демо-доска</span><b id="score">1 из 4</b></div>
+  <div class="meter"><i id="fill"></i></div>
+  <div class="cols">
+   <div><h3>Сделать</h3><ul id="todo">
+    <li><label><input type="checkbox"><span>Выбрать тему проекта</span></label></li>
+    <li><label><input type="checkbox"><span>Нарисовать схему базы</span></label></li>
+    <li><label><input type="checkbox"><span>Подготовить защиту</span></label></li></ul></div>
+   <div><h3>Готово</h3><ul id="done">
+    <li><label><input type="checkbox" checked><span>Собрать команду</span></label></li></ul></div>
+  </div>
+  <p class="cheer" id="cheer" aria-live="polite"></p>
+ </div>
+</section>
+
+<section class="features" id="features">
+ <img class="deco f1s" src="/static/d-star.svg" alt=""><img class="deco f2s" src="/static/d-squiggle.svg" alt="">
+ <h2 data-reveal>Всё нужное, ничего лишнего</h2>
+ <div class="bento">
+  <article class="wide navy" data-reveal><h3>Доска и неделя</h3><p>Перетаскивайте задачи между колонками или по дням. Срок меняется вместе с карточкой.</p>
+   <div class="mini-board"><i></i><i></i><i></i></div></article>
+  <article class="lime" data-reveal><h3>Отметил и готово</h3><p>Один чекбокс переносит задачу в «Готово».</p><div class="tick">✓</div></article>
+  <article data-reveal><h3>Роли</h3><p>Владелец, редактор и наблюдатель: каждый видит и меняет только своё.</p><img class="art" src="/static/art-roles.svg" alt=""></article>
+  <article class="peri" data-reveal><h3>ИИ-помощник</h3><p>Разбивает большую цель на понятные шаги и помогает с формулировками.</p><img class="art" src="/static/art-ai.svg" alt=""></article>
+  <article data-reveal><h3>Для агентов</h3><p>MCP-сервер даёт ИИ-агентам доступ к вашим доскам с вашего разрешения.</p><img class="art" src="/static/art-mcp.svg" alt=""></article>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <img class="deco w1s" src="/static/d-ring.svg" alt=""><img class="deco w2s" src="/static/d-star-lime.svg" alt="">
+ <h2 data-reveal>Три шага до первой задачи</h2>
+ <ol><li data-reveal><b>1</b><img class="art" src="/static/art-login.svg" alt=""><h3>Войдите</h3><p>Через Яндекс ID или GitHub. Пароль придумывать не нужно.</p></li>
+ <li data-reveal><b>2</b><img class="art" src="/static/art-project.svg" alt=""><h3>Создайте проект</h3><p>Колонки появятся сразу, участников добавите по ID.</p></li>
+ <li data-reveal><b>3</b><img class="art" src="/static/art-move.svg" alt=""><h3>Двигайтесь</h3><p>Ставьте сроки, обсуждайте и отмечайте готовое.</p></li></ol>
+</section>
+
+<section class="bot" id="bot">
+ <div data-reveal><h2>Задачи прямо в переписке</h2><p>Бот показывает проекты, добавляет задачи и присылает уведомления об изменениях.</p><a class="btn lime-btn big" data-bot href="/login">Открыть бота</a></div>
+ <img class="deco b1s" src="/static/d-plane.svg" alt=""><img class="deco b2s" src="/static/d-star.svg" alt="">
+ <div class="chat" aria-hidden="true" data-reveal><p class="me">/add 1 Подготовить защиту</p><p>Добавил в «Сделать» ✅</p><p>🆕 Новая задача в проекте «Курсовая»</p></div>
+</section>
+
+<section class="final" data-reveal><img class="deco z1s" src="/static/d-star.svg" alt=""><img class="deco z2s" src="/static/d-squiggle.svg" alt=""><img class="deco z3s" src="/static/d-plane.svg" alt=""><img src="/static/tapi.svg" alt=""><h2>Хватит откладывать. Пора решать!</h2><a class="btn primary big" href="/login">Войти в Taskup</a></section>
+</main>
+<footer>Taskup · командные доски</footer>
+<script src="/static/landing.js"></script></body></html>
