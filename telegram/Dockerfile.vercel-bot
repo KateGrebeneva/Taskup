@@ -3,8 +3,10 @@ WORKDIR /src
 COPY . .
 RUN make && mkdir /out && cp bot /out/
 
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends libssl3 libstdc++6 ca-certificates && rm -rf /var/lib/apt/lists/*
+# Use the same Debian/GCC image family at runtime so libstdc++ matches
+# the version used to link the bot (including GLIBCXX_3.4.32).
+FROM gcc:14-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends libssl3 ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=build /out/bot /usr/local/bin/bot
 USER nobody
 ENV BRPOP_SEC=30 NOTIFY_SEC=120
